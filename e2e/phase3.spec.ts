@@ -123,7 +123,8 @@ test("robots.txt e sitemap.xml", async ({ request, api: _api }) => {
   expect(sitemap.ok()).toBe(true);
   const xml = await sitemap.text();
   expect(xml).toContain("/scholarships/amostra-001");
-  expect(xml.match(/<url>/g)).toHaveLength(9);
+  expect(xml).toContain("/privacy");
+  expect(xml.match(/<url>/g)).toHaveLength(11);
 });
 
 test("cabeçalhos de segurança em produção", async ({ request, api: _api }) => {

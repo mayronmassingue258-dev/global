@@ -4,9 +4,11 @@
  * Textos que vêm da API (bolsas, motivos de elegibilidade) NÃO passam por aqui.
  */
 import ptMatching from "./pt.matching";
+import ptLegal from "./pt.legal";
 
 const pt = {
   ...ptMatching,
+  ...ptLegal,
   meta: {
     htmlLang: "pt-BR",
     dateLocale: "pt-BR",

@@ -13,7 +13,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const fixed: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/scholarships`, changeFrequency: "daily", priority: 0.9 },
-    { url: `${SITE_URL}/register`, changeFrequency: "yearly", priority: 0.3 }
+    { url: `${SITE_URL}/register`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITE_URL}/privacy`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${SITE_URL}/terms`, changeFrequency: "yearly", priority: 0.2 }
   ];
   try {
     const entries: MetadataRoute.Sitemap = [];

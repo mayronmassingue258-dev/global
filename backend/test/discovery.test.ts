@@ -4,7 +4,7 @@ import { eq } from "drizzle-orm";
 import { scholarships } from "../src/db/schema.js";
 import type { GenerateContentParameters, GenerateContentResponse } from "@google/genai";
 import { claudeResearcher, extractFromSource, type SendMessage } from "../src/discovery/claude.js";
-import { chooseFlashModel, geminiResearcher } from "../src/discovery/gemini.js";
+import { QuotaExhaustedError, chooseFlashModel, geminiResearcher, rankFlashModels } from "../src/discovery/gemini.js";
 import { profileReady, profileSource } from "../src/discovery/profile.js";
 import { profileSchema } from "../src/matching/model.js";
 import type { ExtractedScholarship } from "../src/discovery/schema.js";
@@ -73,6 +73,8 @@ describe("modelo do Gemini e busca aberta", () => {
     expect(chooseFlashModel(models)).toBe("gemini-3.8-flash");
     expect(chooseFlashModel([{ name: "models/gemini-3.10-flash" }, { name: "models/gemini-3.9-flash" }])).toBe("gemini-3.10-flash");
     expect(chooseFlashModel([{ name: "models/text-embedding" }])).toBeNull();
+    // Reservas: do mais recente ao mais antigo, "lite" no fim; sem prévias nem outros usos.
+    expect(rankFlashModels(models)).toEqual(["gemini-3.8-flash", "gemini-2.5-flash", "gemini-3.8-flash-lite"]);
   });
 
   it("sites claramente oficiais: governos, universidades, organismos e fontes cadastradas", () => {
@@ -204,6 +206,33 @@ describe("motor Gemini (simulado)", () => {
     const broken = geminiResearcher(async () => { throw new Error("chave inválida"); }, noWait);
     await expect(broken(SOURCE, [], "2026-11-25")).rejects.toThrow("chave inválida");
   });
+
+  it("modelo sem cota gratuita: passa logo ao próximo e continua nele nas fontes seguintes", async () => {
+    const quota = () => Object.assign(new Error('{"error":{"code":429,"message":"You exceeded your current quota","status":"RESOURCE_EXHAUSTED"}}'), { status: 429 });
+    const used: string[] = [];
+    const changes: string[] = [];
+    const sleeps: number[] = [];
+    const research = geminiResearcher(async (p) => {
+      used.push(p.model);
+      if (p.model === "gemini-3.8-flash") throw quota();
+      return reply(p.config?.tools ? "notas" : JSON.stringify({ scholarships: [], notes: "" }));
+    }, { delayMs: 0, sleep: async (ms) => { sleeps.push(ms); }, models: ["gemini-3.8-flash", "gemini-2.5-flash"], onModelChange: (m) => changes.push(m) });
+    expect((await research(SOURCE, [], "2026-11-25")).problem).toBeUndefined();
+    expect((await research(SOURCE, [], "2026-11-25")).problem).toBeUndefined();
+    // 1 espera de 30 s (podia ser limite por minuto), depois troca; a 2ª fonte já começa no modelo que funciona.
+    expect(used).toEqual(["gemini-3.8-flash", "gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.5-flash", "gemini-2.5-flash", "gemini-2.5-flash"]);
+    expect(sleeps.filter((ms) => ms > 0)).toEqual([30_000]);
+    expect(changes).toEqual(["gemini-2.5-flash"]);
+  });
+
+  it("cota diária (PerDay ou limit: 0) troca sem esperar; todos sem cota → QuotaExhaustedError", async () => {
+    const sleeps: number[] = [];
+    const research = geminiResearcher(async () => {
+      throw Object.assign(new Error("429 RESOURCE_EXHAUSTED quotaId: GenerateRequestsPerDayPerProjectPerModel-FreeTier, limit: 0"), { status: 429 });
+    }, { delayMs: 0, sleep: async (ms) => { sleeps.push(ms); }, models: ["a", "b"] });
+    await expect(research(SOURCE, [], "2026-11-25")).rejects.toBeInstanceOf(QuotaExhaustedError);
+    expect(sleeps).toEqual([]);
+  });
 });
 
 describe("gravar (com PostgreSQL)", () => {
@@ -249,6 +278,18 @@ describe("gravar (com PostgreSQL)", () => {
     expect(report.perSource.map((p) => p.source)).toEqual(["g-a", "g-b"]);
     expect(report.stoppedForBudget).toBe(true);
     expect(report.usage.requests).toBe(4);
+  });
+
+  it("execução: cota esgotada em todos os modelos para na hora, sem martelar as outras fontes", async () => {
+    const sources: DiscoverySource[] = ["q-a", "q-b", "q-c"].map((id) => ({ id, name: id, domains: ["chevening.org"], hint: "" }));
+    let calls = 0;
+    const research = geminiResearcher(async () => { calls += 1; throw Object.assign(new Error("429 limit: 0"), { status: 429 }); }, { delayMs: 0, sleep: async () => {}, models: ["a", "b"] });
+    const lines: string[] = [];
+    const report = await runDiscovery(t.db, research, { sources, maxUsd: 5, dryRun: true, today: TODAY, log: (l) => lines.push(l) });
+    expect(report.perSource.map((p) => p.source)).toEqual(["q-a"]);
+    expect(report.stoppedForQuota).toBe(true);
+    expect(calls).toBe(2);
+    expect(lines.join("\n")).toMatch(/cota do Gemini esgotada/);
   });
 
   it("execução: para no teto de gasto e uma fonte com erro não derruba as outras", async () => {

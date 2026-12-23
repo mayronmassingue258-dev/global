@@ -32,6 +32,8 @@ const pages = [
   "/login",
   "/register",
   "/forgot-password",
+  "/privacy",
+  "/terms",
   "/pagina-que-nao-existe"
 ];
 

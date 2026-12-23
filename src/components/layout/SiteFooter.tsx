@@ -16,10 +16,11 @@ export async function SiteFooter() {
           <Link href="/scholarships">{t.nav.scholarships}</Link>
           <Link href="/login">{t.nav.signIn}</Link>
           <Link href="/register">{t.nav.createAccount}</Link>
+          <Link href="/privacy">{t.legal.footerPrivacy}</Link>
+          <Link href="/terms">{t.legal.footerTerms}</Link>
           <LanguageSwitcher />
         </nav>
       </div>
-      {/* Links legais, de privacidade e de contato entram quando houver conteúdo real. */}
     </footer>
   );
 }

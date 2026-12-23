@@ -1,0 +1,17 @@
+.page {
+  max-width: 72ch;
+  padding-block: var(--space-8, 48px);
+  display: grid;
+  gap: var(--space-3, 12px);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-2, 8px);
+  margin-top: var(--space-4, 16px);
+}
+
+.heading {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}

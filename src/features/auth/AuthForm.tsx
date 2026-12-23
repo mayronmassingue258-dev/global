@@ -127,6 +127,11 @@ export function AuthForm({ mode, service = authService }: { mode: AuthMode; serv
       )}
       {hasErrors && <Notice role="alert">{t.auth.fixErrors}</Notice>}
       {formError && <Notice role="alert">{formError}</Notice>}
+      {mode === "register" && (
+        <p className="t-meta">
+          {t.legal.consentBefore}<Link href="/terms">{t.legal.footerTerms}</Link>{t.legal.consentMiddle}<Link href="/privacy">{t.legal.privacyTitle}</Link>.
+        </p>
+      )}
       <Button type="submit" loading={busy} disabled={!hydrated}>{t.auth.submit[mode]}</Button>
       {message && <Notice role="status">{message}</Notice>}
       <div className={styles.links}>

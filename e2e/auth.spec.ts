@@ -150,3 +150,16 @@ test.describe("conta", () => {
     await expect(page.getByRole("alert").filter({ hasText: "E-mail ou senha incorretos." })).toBeVisible();
   });
 });
+
+test("privacidade e termos: abrem pelo rodapé e pelo cadastro, nos dois idiomas", async ({ page, context, baseURL, api: _api }) => {
+  await page.goto("/");
+  await page.getByRole("contentinfo").getByRole("link", { name: "Privacidade" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Política de privacidade" })).toBeVisible();
+  await expect(page.getByText("Gemini (Google)")).toBeVisible();
+  await page.goto("/register");
+  await page.getByRole("link", { name: "Termos de uso" }).first().click();
+  await expect(page.getByRole("heading", { level: 1, name: "Termos de uso" })).toBeVisible();
+  await context.addCookies([{ name: "gs_locale", value: "en", url: baseURL! }]);
+  await page.goto("/privacy");
+  await expect(page.getByRole("heading", { level: 1, name: "Privacy policy" })).toBeVisible();
+});

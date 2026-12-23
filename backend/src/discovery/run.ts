@@ -5,6 +5,7 @@ import { hideExpired } from "../services/scholarships.js";
 import { emptyUsage, sumUsage, type Researcher, type Usage } from "./schema.js";
 import { knownForSource, publish, type PublishOutcome } from "./publish.js";
 import { SOURCES, sourcesForWeek, type DiscoverySource } from "./sources.js";
+import { QuotaExhaustedError } from "./gemini.js";
 
 /**
  * Busca de bolsas reais nas fontes oficiais. Motor: Gemini (padrão, nível gratuito, GEMINI_API_KEY) ou Claude
@@ -26,12 +27,13 @@ export type RunOptions = {
   costPerSource?: number;
   maxRequests?: number;
 };
-export type RunReport = { usage: Usage; perSource: { source: string; outcomes: PublishOutcome[]; notes: string; problem?: string }[]; stoppedForBudget: boolean };
+export type RunReport = { usage: Usage; perSource: { source: string; outcomes: PublishOutcome[]; notes: string; problem?: string }[]; stoppedForBudget: boolean; stoppedForQuota?: boolean };
 
 export async function runDiscovery(db: Database, research: Researcher, { sources, maxUsd, dryRun, today = new Date(), log = console.log, costPerSource = 0, maxRequests = 40 }: RunOptions): Promise<RunReport> {
   let usage = emptyUsage();
   const perSource: RunReport["perSource"] = [];
   let stoppedForBudget = false;
+  let stoppedForQuota = false;
   const day = today.toISOString().slice(0, 10);
 
   for (const source of sources) {
@@ -46,6 +48,13 @@ export async function runDiscovery(db: Database, research: Researcher, { sources
     try {
       result = await research(source, await knownForSource(db, source), day);
     } catch (error) {
+      if (error instanceof QuotaExhaustedError) {
+        log(`  ✗ ${error.message}`);
+        perSource.push({ source: source.id, outcomes: [], notes: "", problem: error.message });
+        stoppedForQuota = true;
+        log("Cota esgotada: as demais fontes ficam para a próxima execução.");
+        break;
+      }
       // Erro de rede ou da API numa fonte não derruba as outras.
       const message = error instanceof Error ? error.message.split("\n")[0]! : String(error);
       log(`  ✗ falhou: ${message}`);
@@ -64,7 +73,7 @@ export async function runDiscovery(db: Database, research: Researcher, { sources
     const hidden = await hideExpired(db);
     if (hidden > 0) log(`\n${hidden} bolsa(s) com prazo vencido saíram do ar.`);
   }
-  return { usage, perSource, stoppedForBudget };
+  return { usage, perSource, stoppedForBudget, stoppedForQuota };
 }
 
 export function summarize(report: RunReport, dryRun: boolean): string {
@@ -117,11 +126,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
       process.exit(1);
     }
     const { GoogleGenAI } = await import("@google/genai");
-    const { geminiResearcher, realGenerate, pickGeminiModel, GEMINI_API_VERSION } = await import("./gemini.js");
+    const { geminiResearcher, realGenerate, pickGeminiModels, GEMINI_API_VERSION } = await import("./gemini.js");
     const ai = new GoogleGenAI({ apiVersion: GEMINI_API_VERSION });
-    const model = process.env.GEMINI_MODEL || (await pickGeminiModel(ai));
-    console.log(`Modelo do Gemini: ${model}`);
-    research = geminiResearcher(realGenerate(ai), { model });
+    const models = await pickGeminiModels(ai, process.env.GEMINI_MODEL || undefined);
+    console.log(`Modelos do Gemini (em ordem): ${models.join(", ")}`);
+    research = geminiResearcher(realGenerate(ai), { models, onModelChange: (m) => console.log(`  (cota esgotada; passando ao modelo ${m})`) });
   } else {
     console.error(`DISCOVERY_PROVIDER desconhecido: ${provider} (use gemini ou claude).`);
     process.exit(1);

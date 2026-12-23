@@ -1,0 +1,43 @@
+name: "Produção: saúde"
+
+# Uma vez por dia, abre o site e pergunta à API se ela e a base de dados respondem (/api/health faz "select 1").
+# - Mantém a base do Supabase em uso: o plano gratuito PAUSA o projeto depois de uns dias sem acesso.
+# - Se algo não responder, a execução falha e o GitHub avisa por e-mail quem acompanha o repositório.
+# Só leitura: não cria contas nem muda dados. Endereços em Settings → Variables (opcionais): SITE_URL e API_URL.
+on:
+  schedule:
+    - cron: "17 7 * * *" # todo dia, 07:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE_URL: ${{ vars.SITE_URL || 'https://globalscholar-web.onrender.com' }}
+      API_URL: ${{ vars.API_URL || 'https://globalscholar-api-demo.onrender.com' }}
+    steps:
+      - name: API e base de dados
+        run: |
+          # O plano gratuito do Render adormece: o primeiro pedido pode levar ~1 minuto. Tenta por até 4 minutos.
+          for i in $(seq 1 8); do
+            body=$(curl -s -m 60 "$API_URL/api/health" || true)
+            echo "tentativa $i: $body"
+            if [ "$body" = '{"ok":true}' ]; then exit 0; fi
+            sleep 20
+          done
+          echo "::error::A API ou a base de dados não respondeu ($API_URL/api/health). Veja o Render e o Supabase (pode estar pausado)."
+          exit 1
+      - name: Site
+        run: |
+          for i in $(seq 1 6); do
+            code=$(curl -s -o /dev/null -m 60 -w '%{http_code}' "$SITE_URL/" || true)
+            echo "tentativa $i: HTTP $code"
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 20
+          done
+          echo "::error::O site não abriu ($SITE_URL)."
+          exit 1

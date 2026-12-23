@@ -1,5 +1,20 @@
 # Registro de mudanças
 
+## 3.5.0 — Preparação para o lançamento (2026-12-23)
+
+- **Corrigido (busca de bolsas reais):** o motor escolhia sozinho o modelo do Gemini mais recente, que não tinha cota
+  gratuita, e todas as buscas falhavam com "quota exceeded" — por isso nenhuma bolsa real tinha sido publicada. Agora o motor
+  tem uma lista de modelos de reserva (do mais recente ao mais antigo, "lite" no fim): quando a cota de um acaba, passa ao
+  seguinte e as próximas buscas já começam por ele. Se todos estiverem sem cota, a busca para na hora com uma mensagem clara,
+  em vez de repetir o erro em todas as fontes.
+- **Novo:** páginas **Política de privacidade** (`/privacy`) e **Termos de uso** (`/terms`), em PT e EN, que descrevem o que
+  a plataforma faz de fato (dados guardados, envio do resumo do perfil ao Gemini, onde ficam os dados, cookies, direitos).
+  Links no rodapé e no cadastro; no sitemap. Contato opcional por `NEXT_PUBLIC_CONTACT_EMAIL`.
+- **Novo:** verificação diária de saúde (`.github/workflows/health.yml`): abre o site e `/api/health` todo dia. Mantém a base
+  do Supabase em uso (o plano gratuito pausa por inatividade — aconteceu em dezembro) e avisa por e-mail se algo cair.
+- Testes: modelo sem cota → troca de modelo; cota diária → troca sem esperar; todos sem cota → a execução para;
+  privacidade e termos (abrir pelo rodapé e pelo cadastro, nos dois idiomas, acessibilidade e celular).
+
 ## 3.4.3 — O que se digita antes de a página carregar não se perde (2026-11-28)
 
 - **Corrigido:** em internet lenta, o e-mail e a senha digitados antes de o JavaScript terminar de carregar eram apagados

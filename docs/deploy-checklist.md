@@ -24,6 +24,7 @@ Use a cada publicação. Primeira configuração: [deploy-render.md](./deploy-re
 | `INTERNAL_API_SECRET` | lido do serviço da API (automático no `render.yaml`) |
 | `NEXT_PUBLIC_SITE_URL` | endereço público do site, sem barra no fim |
 | `NEXT_PUBLIC_UPLOADS_ENABLED` | `true` |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | e-mail de contato mostrado em Privacidade e Termos (opcional) |
 
 **globalscholar-api-demo** (API):
 
@@ -62,8 +63,8 @@ Render → serviço → **Events** → deploy anterior → **Rollback** (cerca d
 - [ ] **Bolsas reais** importadas, com critérios (`match`) conferidos, e `SEED_DEMO_DATA=0` (ver operations.md).
 - [ ] Pelo menos uma conta de **administração** (`npm --prefix backend run admin:grant -- email`) e a rotina de revisão combinada.
 - [ ] **Serviços pagos** ou outro plano sem "adormecer" (o gratuito leva ~1 minuto no primeiro acesso).
-- [ ] **Monitoramento** do site e de `/api/health` com alerta.
+- [x] **Monitoramento** do site e de `/api/health` com alerta: `.github/workflows/health.yml` (diário; falha → e-mail do GitHub).
 - [ ] **Domínio próprio** (Render → Settings → Custom Domains) e as variáveis `NEXT_PUBLIC_SITE_URL`, `APP_URL`, `CORS_ORIGIN` atualizadas.
-- [ ] **Privacidade e termos**: páginas escritas (o site guarda dados pessoais e documentos) e links no rodapé.
+- [x] **Privacidade e termos**: `/privacy` e `/terms` (PT/EN), links no rodapé e no cadastro. Defina `NEXT_PUBLIC_CONTACT_EMAIL` no site para mostrar um e-mail de contato; atualize os textos (`src/i18n/dictionaries/*.legal.ts`) se mudar o que se guarda ou para quem se envia.
 - [ ] Testes manuais de acessibilidade ([accessibility.md](./accessibility.md)).
 - [ ] Fotos em alta resolução e logo definitivo.

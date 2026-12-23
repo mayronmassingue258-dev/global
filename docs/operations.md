@@ -108,7 +108,7 @@ minutos); o painel mostra o andamento, o resumo e o registro de cada execução.
   `.ac.xx`… —, União Europeia, organismos internacionais e as fontes cadastradas) e passa pelos mesmos filtros. As bolsas encontradas
   ficam para todos. Limites para proteger a cota gratuita: 1 por estudante a cada 24 h e `DISCOVERY_STUDENT_DAILY` (padrão 20) por dia.
 
-O modelo do Gemini é escolhido sozinho: o Flash estável mais recente que a chave pode usar (`GEMINI_MODEL` fixa outro). **Opcional:** agendamento semanal pelo GitHub Actions (workflow "Bolsas: busca automática"), com os
+O modelo do Gemini é escolhido sozinho: o Flash estável mais recente que a chave pode usar, com os anteriores (e os "lite") de reserva — se a cota de um acabar, a busca passa ao seguinte; se todos estiverem sem cota, para e diz isso no registo (`GEMINI_MODEL` põe outro em primeiro lugar). **Opcional:** agendamento semanal pelo GitHub Actions (workflow "Bolsas: busca automática"), com os
 segredos `GEMINI_API_KEY` e `DATABASE_URL` em GitHub → Settings → Secrets and variables → Actions.
 
 **Gasto:** no nível gratuito do Gemini, **zero** (o Google limita quantas chamadas por minuto e por dia; a busca faz uma pausa entre

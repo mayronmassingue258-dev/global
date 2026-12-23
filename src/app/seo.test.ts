@@ -21,6 +21,8 @@ describe("SEO", () => {
       "http://localhost:3000/",
       "http://localhost:3000/scholarships",
       "http://localhost:3000/register",
+      "http://localhost:3000/privacy",
+      "http://localhost:3000/terms",
       "http://localhost:3000/scholarships/a%20b",
       "http://localhost:3000/scholarships/c"
     ]);
@@ -28,7 +30,7 @@ describe("SEO", () => {
 
   it("sitemap sobrevive a falha da API", async () => {
     vi.mocked(scholarshipService.list).mockRejectedValueOnce(new Error("offline"));
-    expect(await sitemap()).toHaveLength(3);
+    expect(await sitemap()).toHaveLength(5);
   });
 
   it("robots bloqueia a área pessoal e aponta o sitemap", () => {

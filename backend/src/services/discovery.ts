@@ -18,7 +18,7 @@ export type Engine = { provider: string; research: Researcher; costPerSource: nu
 /** Monta o motor de busca a partir da configuração, ou diz o que falta. Injetável nos testes. */
 export type EngineFactory = () => Promise<Engine | { missing: string }>;
 
-let geminiModel: string | undefined;
+let geminiModels: string[] | undefined;
 
 export function engineFromConfig(config: Config): EngineFactory {
   return async () => {
@@ -30,11 +30,14 @@ export function engineFromConfig(config: Config): EngineFactory {
     }
     if (!config.GEMINI_API_KEY) return { missing: "GEMINI_API_KEY" };
     const { GoogleGenAI } = await import("@google/genai");
-    const { geminiResearcher, realGenerate, pickGeminiModel, GEMINI_API_VERSION } = await import("../discovery/gemini.js");
+    const { geminiResearcher, realGenerate, pickGeminiModels, GEMINI_API_VERSION } = await import("../discovery/gemini.js");
     const ai = new GoogleGenAI({ apiKey: config.GEMINI_API_KEY, apiVersion: GEMINI_API_VERSION });
-    // Escolhido uma vez por processo (a lista de modelos da chave muda raramente).
-    geminiModel ??= config.GEMINI_MODEL ?? (await pickGeminiModel(ai));
-    return { provider: "gemini", model: geminiModel, research: geminiResearcher(realGenerate(ai), { model: geminiModel }), costPerSource: 0 };
+    // Lista escolhida uma vez por processo (a lista de modelos da chave muda raramente). Quando a cota de um modelo
+    // acaba, o motor passa ao seguinte e as próximas execuções já começam por ele.
+    geminiModels ??= await pickGeminiModels(ai, config.GEMINI_MODEL);
+    const models = geminiModels;
+    const onModelChange = (m: string) => { geminiModels = [m, ...models.filter((x) => x !== m)]; };
+    return { provider: "gemini", model: models[0], research: geminiResearcher(realGenerate(ai), { models, onModelChange }), costPerSource: 0 };
   };
 }
 

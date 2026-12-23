@@ -1,9 +1,11 @@
 import type { Dictionary } from "./pt";
 import enMatching from "./en.matching";
+import enLegal from "./en.legal";
 
 /** Dicionário INGLÊS. Mesma forma do português (verificado pelo TypeScript). */
 const en: Dictionary = {
   ...enMatching,
+  ...enLegal,
   meta: {
     htmlLang: "en",
     dateLocale: "en-GB",
