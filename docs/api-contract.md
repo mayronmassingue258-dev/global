@@ -1,4 +1,4 @@
-# Contrato da API — GlobalScholar
+# Contrato da API — ZarpaScholar
 
 > **Versão 2.0 · 2026-11-18 · Status: implementado** (frontend + `backend/`). Mudanças entram por pull request neste arquivo,
 > junto com o código e os testes de contrato. Itens ainda em aberto estão na seção "Decisões".

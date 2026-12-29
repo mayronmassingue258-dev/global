@@ -1,5 +1,6 @@
 "use client";
 
+import { canonicalCountry } from "@/lib/scholarships/countries";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Link2, SearchX, X } from "lucide-react";
@@ -72,7 +73,7 @@ export function ScholarshipBrowser() {
     const controller = new AbortController();
     setStatus("loading");
     scholarshipService
-      .list({ search: filters.q, level: filters.level, country: filters.country, sort: filters.sort, page, pageSize: PAGE_SIZE }, controller.signal)
+      .list({ search: filters.q, level: filters.level, country: canonicalCountry(filters.country), sort: filters.sort, page, pageSize: PAGE_SIZE }, controller.signal)
       .then((result) => {
         setItems((current) => (page === 1 ? result.items : [...current, ...result.items]));
         setTotal(result.total);

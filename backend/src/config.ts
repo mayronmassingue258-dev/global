@@ -22,7 +22,7 @@ const schema = z.object({
   /** "log" (desenvolvimento: o e-mail aparece no log) ou "resend" (produção, requer RESEND_API_KEY). */
   EMAIL_PROVIDER: z.enum(["log", "resend"]).default("log"),
   RESEND_API_KEY: z.string().optional(),
-  EMAIL_FROM: z.string().default("GlobalScholar <onboarding@resend.dev>"),
+  EMAIL_FROM: z.string().default("ZarpaScholar <onboarding@resend.dev>"),
   /**
    * Segredo compartilhado com o servidor do Next (cabeçalho x-gs-internal). Chamadas com ele não contam no limite
    * global de requisições: sem isso, todos os visitantes dividiriam o limite do IP do servidor do site.

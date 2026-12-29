@@ -1,9 +1,9 @@
-import { cookies } from "next/headers";
-import { DEFAULT_LOCALE, LOCALE_COOKIE, getDictionary, isLocale, type Locale } from "./config";
+import { headers } from "next/headers";
+import { DEFAULT_LOCALE, getDictionary, isLocale, type Locale } from "./config";
 
-/** Idioma do pedido atual (componentes de servidor). Ler o cookie torna a página dinâmica. */
+/** Idioma do pedido atual, definido pela URL (ver middleware). */
 export async function getLocale(): Promise<Locale> {
-  const value = (await cookies()).get(LOCALE_COOKIE)?.value;
+  const value = (await headers()).get("x-gs-locale");
   return isLocale(value) ? value : DEFAULT_LOCALE;
 }
 

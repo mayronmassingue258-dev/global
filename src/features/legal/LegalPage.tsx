@@ -11,11 +11,13 @@ export async function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
   const intro = kind === "privacy" ? l.privacyIntro : l.termsIntro;
   const sections: LegalSection[] = kind === "privacy" ? l.privacy : l.terms;
   const contact = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
+  const owner = process.env.NEXT_PUBLIC_LEGAL_ENTITY?.trim();
   return (
     <article className={`container ${styles.page}`}>
       <h1 className="t-title">{title}</h1>
       <p className="t-meta">{l.updatedLabel} {formatDate(l.updated, t.meta.dateLocale)}</p>
       <p className="t-secondary">{intro}</p>
+      {owner && <p>{l.ownerLabel}: {owner}.</p>}
       {sections.map((section) => (
         <section key={section.heading} className={styles.section}>
           <h2 className={styles.heading}>{section.heading}</h2>

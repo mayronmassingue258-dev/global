@@ -1,3 +1,5 @@
+import { alternates } from "@/i18n/paths";
+import { getLocale } from "@/i18n/server";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHeading } from "@/components/layout/PageHeading";
@@ -7,7 +9,7 @@ import { getT } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t.meta.titles.scholarships, description: t.scholarships.text, alternates: { canonical: "/scholarships" } };
+  return { title: t.meta.titles.scholarships, description: t.scholarships.text, alternates: alternates("/scholarships", await getLocale()) };
 }
 
 export default async function ScholarshipsPage() {

@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { leaveTo } from "@/lib/navigation";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ApiError } from "@/lib/api/client";
@@ -6,6 +7,8 @@ import { mockAuthService } from "@/mocks/authService";
 import { SessionProvider } from "./SessionProvider";
 import { setupTestRouter } from "@/test/router";
 import { AccountPanel } from "./AccountPanel";
+
+vi.mock("@/lib/navigation", () => ({ leaveTo: vi.fn() }));
 
 const user = { id: "u1", email: "ana@exemplo.com", name: "Ana Silva" };
 
@@ -19,7 +22,7 @@ describe("AccountPanel", () => {
   });
 
   it("excluir pede a senha, avisa senha errada e, com a certa, sai para o início", async () => {
-    const nav = setupTestRouter("/account");
+    setupTestRouter("/account");
     const deleteAccount = vi.fn()
       .mockRejectedValueOnce(new ApiError(422, "x", "validation_failed", { password: "incorrect" }))
       .mockResolvedValueOnce(undefined);
@@ -36,7 +39,7 @@ describe("AccountPanel", () => {
 
     await userEvent.type(screen.getByLabelText("Para confirmar, digite a sua senha"), "senha-certa-1");
     await userEvent.click(button);
-    await vi.waitFor(() => expect(nav.current()).toBe("/"));
+    await vi.waitFor(() => expect(leaveTo).toHaveBeenCalledWith("/"));
     expect(deleteAccount).toHaveBeenLastCalledWith("senha-certa-1");
   });
 });

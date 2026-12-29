@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { getT } from "@/i18n/server";
 import { LanguageSwitcher } from "@/i18n/LanguageSwitcher";
 import styles from "./SiteFooter.module.css";

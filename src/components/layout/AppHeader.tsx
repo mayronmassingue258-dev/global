@@ -1,9 +1,14 @@
 "use client";
 
-import Link from "next/link";
+import { Logo } from "@/components/brand/Logo";
+import { leaveTo } from "@/lib/navigation";
+import { localizePath } from "@/i18n/paths";
+import { useLocale } from "@/i18n/I18nProvider";
+import Link from "@/i18n/Link";
 import { useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { LanguageSwitcher } from "@/i18n/LanguageSwitcher";
+import { stripLocale } from "@/i18n/paths";
 import { useT } from "@/i18n/I18nProvider";
 import { useSessionUser } from "@/features/auth/SessionProvider";
 import { authService } from "@/lib/services";
@@ -11,10 +16,10 @@ import styles from "./AppHeader.module.css";
 
 /** Navegação da área do estudante. Em telas pequenas vira uma faixa rolável, sempre visível. */
 export function AppHeader() {
-  const pathname = usePathname() ?? "";
+  const pathname = stripLocale(usePathname() ?? "");
   const t = useT();
   const user = useSessionUser();
-  const router = useRouter();
+  const locale = useLocale();
   const [leaving, setLeaving] = useState(false);
 
   const signOut = async () => {
@@ -22,8 +27,8 @@ export function AppHeader() {
     try {
       await authService.logout();
     } finally {
-      router.replace("/");
-      router.refresh();
+      // Navegação completa: evita a corrida com a área privada e limpa os dados em cache no navegador.
+      leaveTo(localizePath("/", locale));
     }
   };
 
@@ -39,7 +44,7 @@ export function AppHeader() {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.bar}`}>
-        <Link href="/dashboard" className={styles.brand}>{t.common.brand}</Link>
+        <Link href="/dashboard" className={styles.brand}><Logo /></Link>
         <div className={styles.tools}>
           <LanguageSwitcher />
           {user ? (
@@ -58,7 +63,7 @@ export function AppHeader() {
       <nav className={`container ${styles.nav}`} aria-label={t.nav.student}>
         {links.map((link) => {
           const active = link.match.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
-          return <Link key={link.href} href={link.href} aria-current={active ? "page" : undefined}>{link.label}</Link>;
+          return <Link key={link.href} href={link.href} aria-current={active ? "page" : undefined} data-secondary={link.href === "/assistant" || undefined}>{link.label}</Link>;
         })}
       </nav>
     </header>

@@ -16,3 +16,11 @@
 .loading { cursor: progress; opacity: 1; }
 .spinner { width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 700ms linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* Vidro leve: gradiente, brilho no topo e sombra suave. Sem desfoque, para não pesar. */
+.button { border-radius: 14px; font-weight: 600; }
+.button:active:not(:disabled) { transform: scale(0.97); }
+.primary, .primary:hover:not(:disabled) { background: var(--glass-blue); border-color: rgba(255, 255, 255, 0.38); color: #fff; box-shadow: var(--shine), 0 8px 18px rgba(47, 91, 255, 0.28); }
+.secondary, .inverse, .destructive { background: var(--glass-light); border-color: rgba(8, 9, 12, 0.1); box-shadow: var(--shine), 0 6px 16px rgba(8, 9, 12, 0.1); }
+.inverse { border-color: #fff; }
+.primary:hover:not(:disabled) { filter: brightness(1.08); }

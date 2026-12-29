@@ -1,8 +1,8 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { LOCALES, LOCALE_COOKIE, type Locale } from "./config";
 import { useLocale, useT } from "./I18nProvider";
+import { localizePath } from "./paths";
 import styles from "./LanguageSwitcher.module.css";
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
@@ -11,13 +11,13 @@ const ONE_YEAR = 60 * 60 * 24 * 365;
 export function LanguageSwitcher({ tone = "light" }: { tone?: "light" | "dark" }) {
   const locale = useLocale();
   const t = useT();
-  const router = useRouter();
 
   const choose = (next: Locale) => {
     if (next === locale) return;
     document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=${ONE_YEAR}; samesite=lax`;
     document.documentElement.lang = next === "pt" ? "pt-BR" : "en";
-    router.refresh();
+    const { pathname, search, hash } = window.location;
+    window.location.assign(localizePath(pathname, next) + search + hash);
   };
 
   return (

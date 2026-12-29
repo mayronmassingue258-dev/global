@@ -81,7 +81,7 @@ os estudantes não recebem nada). Para enviar de verdade:
 
 1. Crie uma conta em [resend.com](https://resend.com) e uma API key.
 2. Em **globalscholar-api-demo → Environment**: `EMAIL_PROVIDER=resend`, `RESEND_API_KEY=<a chave>` (como *secret*).
-3. Para enviar a qualquer pessoa, verifique um domínio seu no Resend e defina `EMAIL_FROM`, ex.: `GlobalScholar <nao-responda@seudominio.com>`.
+3. Para enviar a qualquer pessoa, verifique um domínio seu no Resend e defina `EMAIL_FROM`, ex.: `ZarpaScholar <nao-responda@seudominio.com>`.
    Sem domínio verificado, o Resend só entrega para o e-mail da sua própria conta (bom para testar).
 
 ## Passo a passo

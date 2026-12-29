@@ -17,20 +17,13 @@ const { scholarshipService } = await import("@/lib/services");
 describe("SEO", () => {
   it("sitemap lista páginas públicas e cada bolsa", async () => {
     const urls = (await sitemap()).map((e) => e.url);
-    expect(urls).toEqual([
-      "http://localhost:3000/",
-      "http://localhost:3000/scholarships",
-      "http://localhost:3000/register",
-      "http://localhost:3000/privacy",
-      "http://localhost:3000/terms",
-      "http://localhost:3000/scholarships/a%20b",
-      "http://localhost:3000/scholarships/c"
-    ]);
+    const paths = ["/", "/scholarships", "/register", "/privacy", "/terms", "/scholarships/a%20b", "/scholarships/c"];
+    expect(urls).toEqual(paths.flatMap((p) => [`http://localhost:3000${p}`, `http://localhost:3000/en${p === "/" ? "" : p}`]));
   });
 
   it("sitemap sobrevive a falha da API", async () => {
     vi.mocked(scholarshipService.list).mockRejectedValueOnce(new Error("offline"));
-    expect(await sitemap()).toHaveLength(5);
+    expect(await sitemap()).toHaveLength(10);
   });
 
   it("robots bloqueia a área pessoal e aponta o sitemap", () => {

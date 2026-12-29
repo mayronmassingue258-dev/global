@@ -1,4 +1,4 @@
-# Guia de Git para o GlobalScholar
+# Guia de Git para o ZarpaScholar
 
 Guia prático para trabalhar com o repositório, o GitHub e a automação (CI). Não precisa decorar: volte aqui quando precisar.
 
@@ -6,14 +6,14 @@ Guia prático para trabalhar com o repositório, o GitHub e a automação (CI). 
 
 Pré-requisitos: [Git](https://git-scm.com/downloads) instalado e uma conta no GitHub.
 
-1. No GitHub, clique em **New repository**. Nome sugerido: `globalscholar-frontend`. Deixe **privado** e **não** marque README, `.gitignore` ou licença (o projeto já tem).
+1. No GitHub, clique em **New repository**. Nome sugerido: `zarpascholar-frontend`. Deixe **privado** e **não** marque README, `.gitignore` ou licença (o projeto já tem).
 2. No terminal, dentro da pasta do projeto (a que tem o `package.json`):
 
 ```bash
 git init -b main
 git add .
 git commit -m "chore: versão inicial do frontend"
-git remote add origin https://github.com/SEU-USUARIO/globalscholar-frontend.git
+git remote add origin https://github.com/SEU-USUARIO/zarpascholar-frontend.git
 git push -u origin main
 ```
 

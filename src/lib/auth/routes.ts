@@ -17,5 +17,6 @@ export function safeNextPath(next: string | null | undefined, fallback = "/dashb
 export const SESSION_COOKIE = "gs_session";
 
 export function loginUrl(pathWithSearch: string): string {
-  return `/login?next=${encodeURIComponent(pathWithSearch)}`;
+  const prefix = /^\/en(\/|$|\?)/.test(pathWithSearch) ? "/en" : "";
+  return `${prefix}/login?next=${encodeURIComponent(pathWithSearch)}`;
 }

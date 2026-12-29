@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { FitScore } from "@/features/matching/FitScore";
 import { ReasonList } from "@/features/matching/ReasonList";
 import type { EligibilityResult } from "@/types";

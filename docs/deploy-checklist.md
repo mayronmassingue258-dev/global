@@ -24,7 +24,8 @@ Use a cada publicação. Primeira configuração: [deploy-render.md](./deploy-re
 | `INTERNAL_API_SECRET` | lido do serviço da API (automático no `render.yaml`) |
 | `NEXT_PUBLIC_SITE_URL` | endereço público do site, sem barra no fim |
 | `NEXT_PUBLIC_UPLOADS_ENABLED` | `true` |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | e-mail de contato mostrado em Privacidade e Termos (opcional) |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | e-mail de contato mostrado em Privacidade e Termos |
+| `NEXT_PUBLIC_LEGAL_ENTITY` | nome de quem responde pelo serviço e pelos dados (pessoa ou empresa), mostrado em Privacidade |
 
 **globalscholar-api-demo** (API):
 

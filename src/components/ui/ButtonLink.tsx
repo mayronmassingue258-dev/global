@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import type { ComponentProps } from "react";
 import type { ButtonVariant } from "./Button";
 import styles from "./Button.module.css";

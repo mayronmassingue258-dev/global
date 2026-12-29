@@ -15,6 +15,8 @@ test.describe("salvar bolsa e candidaturas", () => {
     await expect(page.getByRole("button", { name: `Salvar: ${TITLE}` })).toHaveAttribute("aria-pressed", "true");
 
     await page.getByRole("navigation", { name: "Área do estudante" }).getByRole("link", { name: "Candidaturas" }).click();
+    // Espera a navegação: a lista de bolsas também tem um título h2 com este nome.
+    await expect(page).toHaveURL(/\/applications$/);
     await expect(page.getByRole("heading", { level: 2, name: TITLE })).toBeVisible();
 
     await page.getByRole("navigation", { name: "Área do estudante" }).getByRole("link", { name: "Painel" }).click();

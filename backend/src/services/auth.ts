@@ -149,7 +149,7 @@ export async function requestPasswordReset(db: Database, email: string, sender: 
   const link = `${appUrl.replace(/\/$/, "")}/reset-password?token=${encodeURIComponent(token)}`;
   await sender.send({
     to: user.email,
-    subject: "Redefinir sua senha do GlobalScholar",
+    subject: "Redefinir sua senha do ZarpaScholar",
     text: [
       `Olá, ${user.name}.`,
       "",

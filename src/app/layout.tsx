@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Bricolage_Grotesque, Inter } from "next/font/google";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { SessionProvider } from "@/features/auth/SessionProvider";
 import { getCurrentUser } from "@/lib/api/serverAuth";
@@ -8,7 +8,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair", display: "swap", weight: ["400", "500"] });
+const playfair = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-playfair", display: "swap", weight: ["700"] });
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();

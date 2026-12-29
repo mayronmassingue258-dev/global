@@ -1,5 +1,20 @@
 # Registro de mudanças
 
+## 3.6.0 — ZarpaScholar: novo nome e novo visual (2026-12-29)
+
+- **Novo nome e visual** (pacote ZarpaScholar-novo-visual): logo, globo com rota na página inicial, botões e títulos novos,
+  barra de navegação em baixo no telemóvel, perfil com etapas na lateral em ecrãs largos.
+- **Inglês em `/en`** (antes só por cookie): cada página tem endereço próprio em inglês, sitemap nos dois idiomas com
+  `hreflang`, e o login devolve à área pedida no mesmo idioma.
+- Busca por país aceita nomes em inglês ("Germany", "UK").
+- **Corrigido na revisão (segurança):** um link de login malicioso (`/login?next=/en//site-externo`) mandava o estudante,
+  depois de entrar, para outro site. O destino agora é validado depois de se traduzir o caminho.
+- **Corrigido na revisão:** privacidade e termos tinham dois `<main>` (leitores de ecrã) e mostravam "[a preencher]" em
+  público; ficam os textos completos da 3.5.0, com o responsável e o contacto tirados das variáveis
+  `NEXT_PUBLIC_LEGAL_ENTITY` e `NEXT_PUBLIC_CONTACT_EMAIL` (sem elas, a linha não aparece).
+- **Corrigido na revisão:** no telemóvel, "Para você" (recomendações) sumia da barra de navegação.
+- O middleware deixa de correr para imagens `.webp`/`.avif` e fontes.
+
 ## 3.5.0 — Preparação para o lançamento (2026-12-23)
 
 - **Corrigido (busca de bolsas reais):** o motor escolhia sozinho o modelo do Gemini mais recente, que não tinha cota

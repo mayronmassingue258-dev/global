@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { localizePath } from "@/i18n/paths";
 import { scholarshipService } from "@/lib/services";
 import { SITE_URL } from "@/lib/site";
 
@@ -7,6 +8,16 @@ export const dynamic = "force-dynamic";
 
 const PAGE_SIZE = 50;
 const MAX_PAGES = 20; // até 1000 bolsas; acima disso, dividir em vários sitemaps
+
+/** Cada página existe em português e em /en. */
+function withEnglish(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
+  return entries.flatMap((entry) => {
+    const path = entry.url.slice(SITE_URL.length);
+    const en = `${SITE_URL}${localizePath(path, "en")}`;
+    const alternates = { languages: { "pt-BR": entry.url, en } };
+    return [{ ...entry, alternates }, { ...entry, url: en, alternates }];
+  });
+}
 
 /** Páginas públicas + uma entrada por bolsa. Se a API falhar, entrega pelo menos as páginas fixas. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -31,8 +42,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
       if (page * PAGE_SIZE >= total) break;
     }
-    return [...fixed, ...entries];
+    return withEnglish([...fixed, ...entries]);
   } catch {
-    return fixed;
+    return withEnglish(fixed);
   }
 }

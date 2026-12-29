@@ -58,12 +58,12 @@ jobs:
         image: postgres:16
         env:
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: globalscholar_test
+          POSTGRES_DB: zarpascholar_test
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
-      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/globalscholar_test
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/zarpascholar_test
     defaults:
       run:
         working-directory: backend
@@ -100,12 +100,12 @@ jobs:
         image: postgres:16
         env:
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: globalscholar_e2e
+          POSTGRES_DB: zarpascholar_e2e
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
-      E2E_DATABASE_URL: postgres://postgres:postgres@localhost:5432/globalscholar_e2e
+      E2E_DATABASE_URL: postgres://postgres:postgres@localhost:5432/zarpascholar_e2e
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

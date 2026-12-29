@@ -1,8 +1,10 @@
 "use client";
 
+import { localizePath } from "@/i18n/paths";
+import { useLocale } from "@/i18n/I18nProvider";
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { PasswordField, TextField } from "@/components/ui/Field";
@@ -28,6 +30,7 @@ export function AuthForm({ mode, service = authService }: { mode: AuthMode; serv
   const t = useT();
   const hydrated = useHydrated();
   const router = useRouter();
+  const locale = useLocale();
   const params = useSearchParams();
   const [errors, setErrors] = useState<AuthErrors>({});
   const [formError, setFormError] = useState("");
@@ -88,7 +91,7 @@ export function AuthForm({ mode, service = authService }: { mode: AuthMode; serv
       }
       if (mode === "register") await service.register({ name: values.name.trim(), email: values.email.trim(), password: values.password });
       else await service.login(values.email.trim(), values.password);
-      router.replace(safeNextPath(params?.get("next")));
+      router.replace(safeNextPath(localizePath(safeNextPath(params?.get("next")), locale)));
       router.refresh();
     } catch (error) {
       setBusy(false);

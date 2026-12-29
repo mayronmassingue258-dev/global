@@ -1,3 +1,5 @@
+import { alternates } from "@/i18n/paths";
+import { getLocale } from "@/i18n/server";
 import type { Metadata } from "next";
 import { cache } from "react";
 import { notFound } from "next/navigation";
@@ -42,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: item.title,
     description: item.summary,
-    alternates: { canonical: `/scholarships/${encodeURIComponent(item.id)}` },
+    alternates: alternates(`/scholarships/${encodeURIComponent(item.id)}`, await getLocale()),
     openGraph: { type: "article", title: item.title, description: item.summary }
   };
 }

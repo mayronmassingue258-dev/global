@@ -1,6 +1,6 @@
 {
-  "name": "global-scholarship-frontend",
-  "version": "3.5.0",
+  "name": "zarpascholar-frontend",
+  "version": "3.6.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -51,6 +51,7 @@
     "node": ">=20.9"
   },
   "overrides": {
-    "playwright-core": "$playwright-core"
+    "playwright-core": "$playwright-core",
+    "postcss": "^8.5.23"
   }
 }

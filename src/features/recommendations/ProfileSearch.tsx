@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { Search } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Notice } from "@/components/feedback/States";

@@ -24,7 +24,7 @@ describe("documentação OpenAPI", () => {
   it("serve a especificação e a interface", async () => {
     const spec = await t.app.inject({ method: "GET", url: "/api/docs/json" });
     expect(spec.statusCode).toBe(200);
-    expect(JSON.parse(spec.body)).toMatchObject({ openapi: "3.1.0", info: { title: "GlobalScholar API" } });
+    expect(JSON.parse(spec.body)).toMatchObject({ openapi: "3.1.0", info: { title: "ZarpaScholar API" } });
     const ui = await t.app.inject({ method: "GET", url: "/api/docs/" });
     expect(ui.statusCode).toBe(200);
     expect(ui.body).toContain("swagger");

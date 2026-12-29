@@ -12,11 +12,12 @@ const ptLegal = {
     footerTerms: "Termos de uso",
     consentBefore: "Ao criar a conta, você aceita os ",
     consentMiddle: " e a ",
+    ownerLabel: "Responsável pelo serviço e pelos dados",
     contactLabel: "Contato",
     contactFallback: "Para exercer os seus direitos, use a página Conta (baixar ou excluir os seus dados).",
     privacyTitle: "Política de privacidade",
     privacyIntro:
-      "O GlobalScholar ajuda estudantes a encontrar bolsas de estudo e a preparar candidaturas. Aqui explicamos, em linguagem simples, que dados guardamos, para quê e o que você pode fazer com eles.",
+      "O ZarpaScholar ajuda estudantes a encontrar bolsas de estudo e a preparar candidaturas. Aqui explicamos, em linguagem simples, que dados guardamos, para quê e o que você pode fazer com eles.",
     privacy: [
       {
         heading: "Que dados guardamos",
@@ -48,7 +49,7 @@ const ptLegal = {
           "Base de dados e ficheiros: Supabase (PostgreSQL), na União Europeia (Irlanda).",
           "Servidores do site e da API: Render, na União Europeia (Frankfurt).",
           "E-mail de redefinição de senha: enviado por um serviço de e-mail transacional, só com o seu endereço e o link.",
-          "Estes fornecedores tratam os dados apenas para prestar o serviço ao GlobalScholar."
+          "Estes fornecedores tratam os dados apenas para prestar o serviço ao ZarpaScholar."
         ]
       },
       {
@@ -82,7 +83,7 @@ const ptLegal = {
       }
     ] as LegalSection[],
     termsTitle: "Termos de uso",
-    termsIntro: "Ao criar uma conta ou usar o GlobalScholar, você concorda com estes termos.",
+    termsIntro: "Ao criar uma conta ou usar o ZarpaScholar, você concorda com estes termos.",
     terms: [
       {
         heading: "O que o serviço oferece",
@@ -95,7 +96,7 @@ const ptLegal = {
         paragraphs: [
           "Reunimos informação de fontes oficiais, em parte com ajuda de inteligência artificial. Bolsas marcadas como \"não verificadas\" ainda não foram conferidas por uma pessoa.",
           "Prazos, valores e requisitos podem mudar sem aviso. Confirme sempre no site oficial da bolsa antes de se candidatar. A compatibilidade e a elegibilidade mostradas são uma orientação, não uma garantia de aprovação.",
-          "O GlobalScholar não concede bolsas nem decide candidaturas: quem decide é a entidade que oferece cada bolsa."
+          "O ZarpaScholar não concede bolsas nem decide candidaturas: quem decide é a entidade que oferece cada bolsa."
         ]
       },
       {

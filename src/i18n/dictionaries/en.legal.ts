@@ -9,11 +9,12 @@ const enLegal: typeof ptLegal = {
     footerTerms: "Terms of use",
     consentBefore: "By creating an account, you accept the ",
     consentMiddle: " and the ",
+    ownerLabel: "Responsible for the service and the data",
     contactLabel: "Contact",
     contactFallback: "To exercise your rights, use the Account page (download or delete your data).",
     privacyTitle: "Privacy policy",
     privacyIntro:
-      "GlobalScholar helps students find scholarships and prepare applications. This page explains, in plain language, what data we keep, why, and what you can do with it.",
+      "ZarpaScholar helps students find scholarships and prepare applications. This page explains, in plain language, what data we keep, why, and what you can do with it.",
     privacy: [
       {
         heading: "What data we keep",
@@ -45,7 +46,7 @@ const enLegal: typeof ptLegal = {
           "Database and files: Supabase (PostgreSQL), in the European Union (Ireland).",
           "Website and API servers: Render, in the European Union (Frankfurt).",
           "Password reset email: sent through a transactional email service, with only your address and the link.",
-          "These providers process data only to run the service for GlobalScholar."
+          "These providers process data only to run the service for ZarpaScholar."
         ]
       },
       {
@@ -79,7 +80,7 @@ const enLegal: typeof ptLegal = {
       }
     ],
     termsTitle: "Terms of use",
-    termsIntro: "By creating an account or using GlobalScholar, you agree to these terms.",
+    termsIntro: "By creating an account or using ZarpaScholar, you agree to these terms.",
     terms: [
       {
         heading: "What the service offers",
@@ -92,7 +93,7 @@ const enLegal: typeof ptLegal = {
         paragraphs: [
           "We gather information from official sources, partly with the help of artificial intelligence. Scholarships marked \"not verified\" have not yet been checked by a person.",
           "Deadlines, amounts and requirements can change without notice. Always confirm on the scholarship's official website before applying. The match and eligibility shown are guidance, not a guarantee of acceptance.",
-          "GlobalScholar does not award scholarships or decide applications: the organisation offering each scholarship does."
+          "ZarpaScholar does not award scholarships or decide applications: the organisation offering each scholarship does."
         ]
       },
       {

@@ -1,7 +1,9 @@
 "use client";
 
+import { useLocale } from "@/i18n/I18nProvider";
+import { localizePath } from "@/i18n/paths";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { useRouter } from "next/navigation";
 import { FileQuestion } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -66,6 +68,7 @@ function Workspace({ app }: { app: Application }) {
   const { update, remove, setDocumentFile } = useApplications();
   const t = useT();
   const router = useRouter();
+  const locale = useLocale();
   const progress = documentProgress(app);
 
   // Notas: o texto local é a fonte de verdade enquanto o estudante digita; salva sozinho após uma pausa.
@@ -101,7 +104,7 @@ function Workspace({ app }: { app: Application }) {
   const [confirmRemove, setConfirmRemove] = useState(false);
   const removeAndLeave = async () => {
     await remove(app.id);
-    router.push("/applications");
+    router.push(localizePath("/applications", locale));
   };
 
   const timeline = [...app.timeline].reverse();
