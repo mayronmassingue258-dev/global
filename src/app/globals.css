@@ -23,3 +23,6 @@ h1, h2, h3, h4 { text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Espaço para a barra de navegação inferior no telemóvel. */
+@media (max-width: 767px) { body:has(nav[aria-label]) footer { padding-bottom: 96px; } }

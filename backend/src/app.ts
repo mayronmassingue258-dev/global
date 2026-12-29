@@ -281,7 +281,7 @@ export async function buildApp({ config, db, resetDatabase, emailSender, authRat
     api.get("/auth/me/export", async (req, reply) => {
       const data = await exportAccount(db, userId(req));
       const day = data.exportedAt.slice(0, 10);
-      return reply.header("Content-Disposition", `attachment; filename="globalscholar-meus-dados-${day}.json"`).send(data);
+      return reply.header("Content-Disposition", `attachment; filename="zarpascholar-meus-dados-${day}.json"`).send(data);
     });
     api.delete("/auth/me", authLimit, async (req, reply) => {
       await deleteAccount(db, userId(req), req.body);

@@ -1,3 +1,4 @@
+import { stripLocale } from "@/i18n/paths";
 import { fetchWaitingForWake } from "./wake";
 import { API_BASE_URL, SERVER_API_BASE_URL } from "@/lib/config";
 import { isProtectedPath, loginUrl } from "@/lib/auth/routes";
@@ -62,7 +63,7 @@ const isBrowser = () => typeof window !== "undefined";
  */
 function redirectToLoginIfPrivate() {
   const { pathname, search } = window.location;
-  if (isProtectedPath(pathname)) window.location.assign(loginUrl(`${pathname}${search}`));
+  if (isProtectedPath(stripLocale(pathname))) window.location.assign(loginUrl(`${pathname}${search}`));
 }
 
 /**

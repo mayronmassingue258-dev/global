@@ -1,4 +1,4 @@
-# GlobalScholar — API (backend)
+# ZarpaScholar — API (backend)
 
 **Node.js + TypeScript + Fastify + PostgreSQL (Drizzle ORM).** Implementa o contrato em [`../docs/api-contract.md`](../docs/api-contract.md).
 
@@ -30,7 +30,7 @@ Isso aplica as migrações, cria as bolsas de demonstração e sobe a **API em h
 | Comando | O que faz |
 |---|---|
 | `npm run dev` | API com recarga automática (lê `backend/.env`). |
-| `npm test` | Testes contra um PostgreSQL de teste (`TEST_DATABASE_URL`; padrão `postgres://postgres@127.0.0.1:5433/globalscholar_test`). |
+| `npm test` | Testes contra um PostgreSQL de teste (`TEST_DATABASE_URL`; padrão `postgres://postgres@127.0.0.1:5433/zarpascholar_test`). |
 | `npm run typecheck` / `npm run build` | Tipos / compilação para `dist/`. |
 | `npm run db:generate` | Depois de mudar `src/db/schema.ts`: gera a migração SQL em `drizzle/`. **Versione o arquivo gerado.** |
 | `npm run db:migrate` | Aplica migrações pendentes. |
@@ -42,11 +42,11 @@ Isso aplica as migrações, cria as bolsas de demonstração e sobe a **API em h
 Para os testes, crie a base de teste uma vez (com o docker-compose):
 
 ```bash
-docker compose exec db createdb -U globalscholar globalscholar_test
+docker compose exec db createdb -U zarpascholar zarpascholar_test
 ```
 
 ```bash
-TEST_DATABASE_URL=postgres://globalscholar:globalscholar@localhost:5432/globalscholar_test npm --prefix backend test
+TEST_DATABASE_URL=postgres://zarpascholar:zarpascholar@localhost:5432/zarpascholar_test npm --prefix backend test
 ```
 
 ## Variáveis de ambiente
@@ -64,7 +64,7 @@ TEST_DATABASE_URL=postgres://globalscholar:globalscholar@localhost:5432/globalsc
 | `SESSION_DAYS` | `30` | Duração da sessão (renovada com o uso). |
 | `SESSION_COOKIE_SECURE` | ligado em produção | Cookie só por HTTPS. |
 | `EMAIL_PROVIDER` | `log` | `log`: o e-mail aparece no terminal/log. `resend`: envia de verdade (exige `RESEND_API_KEY`). |
-| `RESEND_API_KEY` / `EMAIL_FROM` | — / `GlobalScholar <onboarding@resend.dev>` | Envio pelo Resend. |
+| `RESEND_API_KEY` / `EMAIL_FROM` | — / `ZarpaScholar <onboarding@resend.dev>` | Envio pelo Resend. |
 | `INTERNAL_API_SECRET` | — | Segredo compartilhado com o servidor do site (cabeçalho `x-gs-internal`): suas chamadas não contam no limite por IP. |
 | `ALLOW_TEST_RESET` | `0` | `1` só nos testes de ponta a ponta (`POST /api/__reset`, `GET /api/__emails`). Proibido em produção (a API não inicia). |
 

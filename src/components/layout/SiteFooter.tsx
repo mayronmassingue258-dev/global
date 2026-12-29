@@ -1,10 +1,10 @@
-import Link from "next/link";
-import { getT } from "@/i18n/server";
+import Link from "@/i18n/Link";
+import { getLocale, getT } from "@/i18n/server";
 import { LanguageSwitcher } from "@/i18n/LanguageSwitcher";
 import styles from "./SiteFooter.module.css";
 
 export async function SiteFooter() {
-  const t = await getT();
+  const [t, locale] = await Promise.all([getT(), getLocale()]);
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
@@ -16,10 +16,11 @@ export async function SiteFooter() {
           <Link href="/scholarships">{t.nav.scholarships}</Link>
           <Link href="/login">{t.nav.signIn}</Link>
           <Link href="/register">{t.nav.createAccount}</Link>
+          <Link href="/privacy">{locale === "en" ? "Privacy" : "Privacidade"}</Link>
+          <Link href="/terms">{locale === "en" ? "Terms" : "Termos"}</Link>
           <LanguageSwitcher />
         </nav>
       </div>
-      {/* Links legais, de privacidade e de contato entram quando houver conteúdo real. */}
     </footer>
   );
 }

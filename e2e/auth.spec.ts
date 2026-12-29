@@ -125,7 +125,7 @@ test.describe("conta", () => {
     const download = page.waitForEvent("download");
     await page.getByRole("link", { name: "Baixar meus dados (JSON)" }).click();
     const file = await download;
-    expect(file.suggestedFilename()).toMatch(/^globalscholar-meus-dados-\d{4}-\d{2}-\d{2}\.json$/);
+    expect(file.suggestedFilename()).toMatch(/^zarpascholar-meus-dados-\d{4}-\d{2}-\d{2}\.json$/);
     const { readFile } = await import("node:fs/promises");
     const data = JSON.parse(await readFile((await file.path())!, "utf8"));
     expect(data.account.email).toBe(api.user.email);

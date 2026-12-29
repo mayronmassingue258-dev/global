@@ -8,7 +8,7 @@ const en: Dictionary = {
     htmlLang: "en",
     dateLocale: "en-GB",
     ogLocale: "en_GB",
-    siteTitle: "GlobalScholar — Global scholarship platform",
+    siteTitle: "ZarpaScholar — Global scholarship platform",
     siteDescription: "Discover scholarships, understand the requirements and organise your applications in one place.",
     titles: {
       dashboard: "Dashboard",
@@ -29,7 +29,7 @@ const en: Dictionary = {
     }
   },
   common: {
-    brand: "GlobalScholar",
+    brand: "ZarpaScholar",
     skipLink: "Skip to content",
     loading: "Loading…",
     retry: "Try again",
@@ -103,8 +103,8 @@ const en: Dictionary = {
     prefix: "Deadline:"
   },
   landing: {
-    title: "Global Scholarship Platform",
-    tagline: "Discover. Prepare. Apply. Succeed.",
+    title: "From where you are to where you want to be.",
+    tagline: "Find scholarships and see what you still need to apply.",
     searchLabel: "Search scholarships",
     searchPlaceholder: "Search scholarships or universities…",
     searchSubmit: "Search",

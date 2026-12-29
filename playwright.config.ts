@@ -8,7 +8,7 @@ const API_PORT = 4010;
 const WEB_PORT = 3100;
 export const API_URL = `http://127.0.0.1:${API_PORT}/api`;
 /** Base PostgreSQL só para os testes (é zerada antes de cada teste). */
-const E2E_DATABASE_URL = process.env.E2E_DATABASE_URL ?? "postgres://postgres@127.0.0.1:5433/globalscholar_e2e";
+const E2E_DATABASE_URL = process.env.E2E_DATABASE_URL ?? "postgres://postgres@127.0.0.1:5433/zarpascholar_e2e";
 /** Chave compartilhada entre o site e o backend (só para os testes). */
 const INTERNAL_API_SECRET = "chave-interna-dos-testes-e2e";
 const CI = Boolean(process.env.CI);

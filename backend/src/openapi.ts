@@ -28,10 +28,10 @@ const strings = (...keys: string[]) => Object.fromEntries(keys.map((k) => [k, { 
 export const openapiDocument = {
   openapi: "3.1.0",
   info: {
-    title: "GlobalScholar API",
+    title: "ZarpaScholar API",
     version: "2.0.0",
     description:
-      "API do GlobalScholar. Contrato completo, regras e decisões em docs/api-contract.md. " +
+      "API do ZarpaScholar. Contrato completo, regras e decisões em docs/api-contract.md. " +
       "Autenticação por cookie de sessão HttpOnly `gs_session` (posto por /auth/register e /auth/login). " +
       "Erros sempre no envelope `{ error: { code, message, fields? } }`."
   },

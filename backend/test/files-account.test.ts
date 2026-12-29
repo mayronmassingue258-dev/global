@@ -127,7 +127,7 @@ describe("conta: exportar e excluir", () => {
 
     const res = await t.app.inject({ method: "GET", url: "/api/auth/me/export", headers: { cookie: ana } });
     expect(res.statusCode).toBe(200);
-    expect(res.headers["content-disposition"]).toMatch(/^attachment; filename="globalscholar-meus-dados-\d{4}-\d{2}-\d{2}\.json"$/);
+    expect(res.headers["content-disposition"]).toMatch(/^attachment; filename="zarpascholar-meus-dados-\d{4}-\d{2}-\d{2}\.json"$/);
     const data = JSON.parse(res.body);
     expect(data.account).toMatchObject({ email: "ana@exemplo.com", name: "Ana" });
     expect(data.account).not.toHaveProperty("passwordHash");

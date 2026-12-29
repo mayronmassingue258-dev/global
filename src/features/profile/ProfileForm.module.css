@@ -39,3 +39,18 @@
   .row > :nth-child(3) { grid-row: 1; grid-column: 2; }
 }
 .restored { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); background: var(--color-warning-bg); color: var(--color-warning); font-size: 0.875rem; }
+
+.progress { background: #08090c; color: #fff; border-radius: 22px; padding: var(--space-6); box-shadow: 0 14px 30px rgba(8, 9, 12, 0.18); }
+.progressText { color: #fff; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; }
+.bar { background: #33363f; }
+.bar > span { background: #6f8dff; }
+.stepButton { border-radius: 14px; box-shadow: 0 4px 12px rgba(8, 9, 12, 0.07); }
+.stepButton[aria-current="step"] { background: var(--glass-blue); border-color: rgba(255, 255, 255, 0.38); color: #fff; }
+@media (min-width: 960px) {
+  .wrap { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--space-8); align-items: start; }
+  .wrap > * { grid-column: 2; }
+  .wrap > .progress { grid-column: 1 / -1; width: 100%; max-width: none; }
+  .wrap > nav { grid-column: 1; grid-row: 2 / span 3; }
+  .steps { flex-direction: column; }
+  .stepButton { width: 100%; justify-content: flex-start; min-height: 56px; }
+}

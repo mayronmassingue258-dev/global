@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { LanguageSwitcher } from "@/i18n/LanguageSwitcher";
 import { getT } from "@/i18n/server";
 import styles from "./auth.module.css";

@@ -1,5 +1,11 @@
 # Registro de mudanças
 
+## 3.5.0 — ZarpaScholar
+
+- Novo nome: ZarpaScholar.
+- Inglês em `/en`, sitemap nos dois idiomas, páginas de privacidade e termos (rascunho).
+- Países em inglês na busca, cabeçalho no telemóvel, correção de dependências.
+
 ## 3.4.3 — O que se digita antes de a página carregar não se perde (2026-11-28)
 
 - **Corrigido:** em internet lenta, o e-mail e a senha digitados antes de o JavaScript terminar de carregar eram apagados

@@ -1,8 +1,10 @@
 "use client";
 
+import { leaveTo } from "@/lib/navigation";
+import { localizePath } from "@/i18n/paths";
+import { useLocale } from "@/i18n/I18nProvider";
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { useRouter } from "next/navigation";
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { PasswordField } from "@/components/ui/Field";
@@ -21,7 +23,7 @@ export function AccountPanel({ service = authService }: { service?: AuthService 
   const t = useT();
   const hydrated = useHydrated();
   const user = useSessionUser();
-  const router = useRouter();
+  const locale = useLocale();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -37,8 +39,8 @@ export function AccountPanel({ service = authService }: { service?: AuthService 
     setBusy(true);
     try {
       await service.deleteAccount(password);
-      router.replace("/");
-      router.refresh();
+      // Navegação completa: evita a corrida com a área privada e limpa os dados em cache no navegador.
+      leaveTo(localizePath("/", locale));
     } catch (err) {
       setBusy(false);
       if (inputRef.current) inputRef.current.value = "";

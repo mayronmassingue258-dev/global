@@ -11,7 +11,7 @@ const pt = {
     htmlLang: "pt-BR",
     dateLocale: "pt-BR",
     ogLocale: "pt_BR",
-    siteTitle: "GlobalScholar — Plataforma global de bolsas",
+    siteTitle: "ZarpaScholar — Plataforma global de bolsas",
     siteDescription: "Descubra bolsas de estudo, entenda os requisitos e organize suas candidaturas em um só lugar.",
     titles: {
       dashboard: "Painel",
@@ -32,7 +32,7 @@ const pt = {
     }
   },
   common: {
-    brand: "GlobalScholar",
+    brand: "ZarpaScholar",
     skipLink: "Pular para o conteúdo",
     loading: "Carregando…",
     retry: "Tentar novamente",
@@ -106,8 +106,8 @@ const pt = {
     prefix: "Prazo:"
   },
   landing: {
-    title: "Plataforma Global de Bolsas",
-    tagline: "Descubra. Prepare. Candidate-se. Conquiste.",
+    title: "De onde está até onde quer chegar.",
+    tagline: "Encontre bolsas e saiba o que falta para se candidatar.",
     searchLabel: "Buscar bolsas",
     searchPlaceholder: "Busque bolsas ou universidades…",
     searchSubmit: "Buscar",

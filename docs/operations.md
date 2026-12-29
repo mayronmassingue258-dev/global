@@ -1,6 +1,6 @@
 # Operação em produção
 
-Guia para manter o GlobalScholar no ar: monitorar, fazer backup, restaurar, cadastrar bolsas reais e reagir a problemas.
+Guia para manter o ZarpaScholar no ar: monitorar, fazer backup, restaurar, cadastrar bolsas reais e reagir a problemas.
 Publicação passo a passo: [deploy-render.md](./deploy-render.md). Verificação a cada deploy: [deploy-checklist.md](./deploy-checklist.md).
 
 ## Visão geral
@@ -37,13 +37,13 @@ Navegador ──► globalscholar-web (Next.js)  ──/api/* repassado──►
    (Supabase → Connect):
 
 ```bash
-pg_dump --format=custom --no-owner --file=globalscholar-$(date +%F).dump "URL_EXTERNA_DA_BASE"
+pg_dump --format=custom --no-owner --file=zarpascholar-$(date +%F).dump "URL_EXTERNA_DA_BASE"
 ```
 
 3. Restaurar num banco vazio (teste isso uma vez, antes de precisar):
 
 ```bash
-pg_restore --no-owner --clean --if-exists --dbname="URL_DA_BASE_DE_DESTINO" globalscholar-AAAA-MM-DD.dump
+pg_restore --no-owner --clean --if-exists --dbname="URL_DA_BASE_DE_DESTINO" zarpascholar-AAAA-MM-DD.dump
 ```
 
 > Use `pg_dump` da mesma versão principal do PostgreSQL do Supabase (veja em Settings → Infrastructure), ou mais nova.

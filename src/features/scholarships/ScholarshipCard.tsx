@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { Badge } from "@/components/ui/Badge";
 import { DeadlineBadge } from "@/components/ui/DeadlineBadge";
 import type { BadgeTone } from "@/components/ui/Badge";
@@ -29,7 +29,8 @@ export function ScholarshipCard({ item, headingLevel = 3 }: { item: Scholarship;
     <li className={styles.row}>
       <span className={styles.mono} aria-hidden="true">{initials(item.institution)}</span>
       <div className={styles.body}>
-        <p className="t-label">{item.country} · {t.levels[item.level] ?? item.level}</p>
+        <p className={styles.country}>{item.country}</p>
+        <p className="t-label">{t.levels[item.level] ?? item.level}</p>
         <Heading className={styles.title}><Link href={`/scholarships/${item.id}`}>{item.title}</Link></Heading>
         <p className="t-secondary">{item.institution}</p>
         <div className={patterns.meta}>

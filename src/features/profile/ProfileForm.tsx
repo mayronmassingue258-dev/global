@@ -1,5 +1,7 @@
 "use client";
 
+import { localizePath } from "@/i18n/paths";
+import { useLocale } from "@/i18n/I18nProvider";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
@@ -59,6 +61,7 @@ const isDraft = (v: unknown): v is Draft => {
 export function ProfileForm({ service = profileService, initialStep = 0 }: { service?: ProfileService; initialStep?: number }) {
   const t = useT();
   const router = useRouter();
+  const uiLocale = useLocale();
   const locale = t.meta.htmlLang;
   const countries = useMemo(() => sortedCountries(locale), [locale]);
   const thisYear = new Date().getFullYear();
@@ -176,7 +179,7 @@ export function ProfileForm({ service = profileService, initialStep = 0 }: { ser
       setRestored(false);
       clearFormDraft(DRAFT_KEY);
       setSave("saved");
-      if (step === STEPS.length - 1) router.push("/recommendations");
+      if (step === STEPS.length - 1) router.push(localizePath("/recommendations", uiLocale));
       else goTo(step + 1);
     } catch (error) {
       if (error instanceof ApiError && error.status === 422 && error.fields) {

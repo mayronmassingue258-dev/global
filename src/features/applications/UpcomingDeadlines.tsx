@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { CalendarClock } from "lucide-react";
 import { EmptyState, ErrorState } from "@/components/feedback/States";

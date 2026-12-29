@@ -14,3 +14,16 @@
 .signOut { border: 0; background: none; padding: var(--space-2) 0; font-size: 0.875rem; color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .signOut:disabled { opacity: 0.6; cursor: progress; }
 @media (max-width: 479px) { .userName { display: none; } }
+@media (max-width: 479px) {
+  .nav { justify-content: space-between; gap: var(--space-2); }
+  .nav a { font-size: 0.8125rem; }
+}
+
+/* Telemóvel: barra de vidro em baixo, ao alcance do polegar. */
+@media (max-width: 767px) {
+  .nav { position: fixed; z-index: 20; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: auto; justify-content: space-around; gap: 2px; padding: 6px; border: 1px solid #fff; border-radius: 32px; background: rgba(255, 255, 255, 0.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgba(8, 9, 12, 0.18); }
+  .nav a { min-height: 44px; padding: 0 10px; border: 0; border-radius: 24px; font-size: 0.75rem; }
+  .nav a[data-secondary] { display: none; }
+  .nav a[aria-current="page"] { background: var(--glass-blue); color: #fff; box-shadow: var(--shine); }
+}
+@media (prefers-reduced-transparency: reduce) { .nav { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }

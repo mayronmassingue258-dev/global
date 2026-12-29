@@ -34,13 +34,13 @@ test.describe("idiomas", () => {
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await page.getByRole("group", { name: "Idioma" }).first().getByRole("button", { name: "EN · English" }).click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Global Scholarship Platform");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("From where you are to where you want to be.");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
 
     await page.goto("/scholarships/amostra-001");
     await expect(page.getByRole("heading", { name: "Required documents" })).toBeVisible();
     await expect(page.getByText("Scholarship details are shown as published, in Portuguese.")).toBeVisible();
-    await expect(page).toHaveTitle(/GlobalScholar/);
+    await expect(page).toHaveTitle(/ZarpaScholar/);
 
     await page.goto("/profile");
     await expect(page.getByRole("navigation", { name: "Profile steps" }).getByRole("button", { name: /Finances/ })).toBeVisible();
@@ -123,7 +123,8 @@ test("robots.txt e sitemap.xml", async ({ request, api: _api }) => {
   expect(sitemap.ok()).toBe(true);
   const xml = await sitemap.text();
   expect(xml).toContain("/scholarships/amostra-001");
-  expect(xml.match(/<url>/g)).toHaveLength(9);
+  // 5 páginas fixas + 6 bolsas, em português e em inglês.
+  expect(xml.match(/<url>/g)).toHaveLength(22);
 });
 
 test("cabeçalhos de segurança em produção", async ({ request, api: _api }) => {

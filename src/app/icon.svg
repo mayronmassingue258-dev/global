@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Monograma PROVISÓRIO (nome de trabalho GlobalScholar). Substituir quando houver logo final. -->
-  <rect width="64" height="64" rx="14" fill="#080808"/>
-  <text x="32" y="45" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#ffffff">G</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#08090c"/><g transform="translate(6 6) scale(.81)"><path d="M9 10H53V19C38 23 27 32 22 44H40V54H8V45C13 33 22 25 34 20H9Z" fill="#fff"/><circle cx="52" cy="46" r="8" fill="#5b82ff"/></g></svg>

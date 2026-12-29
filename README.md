@@ -1,8 +1,8 @@
-# GlobalScholar — Frontend
+# ZarpaScholar — Frontend
 
 Plataforma para estudantes descobrirem bolsas de estudo, entenderem o que cada uma exige e organizarem suas candidaturas.
 **Next.js 15 (App Router) + React 19 + TypeScript + CSS Modules**, linguagem visual ELEVATE (preto e branco, Playfair Display + Inter,
-fotografia editorial). Interface em **português** (principal) e **inglês**. Nome de marca provisório: **GlobalScholar**.
+fotografia editorial). Interface em **português** (principal) e **inglês**. Nome de marca provisório: **ZarpaScholar**.
 
 | | |
 |---|---|
