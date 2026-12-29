@@ -10,7 +10,7 @@
 .main { min-width: 0; }
 
 /* Novo documento */
-.newForm { display: grid; gap: var(--space-6); background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); }
+.newForm { display: grid; gap: var(--space-6); background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); box-shadow: var(--shadow-card); }
 .types { border: 0; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
 .typeCard { position: relative; display: block; cursor: pointer; }
 .typeCard input { position: absolute; z-index: 1; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
@@ -26,7 +26,7 @@
 
 /* Editor */
 .editor { display: grid; gap: var(--space-6); align-items: start; }
-.outline { display: grid; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-card); }
+.outline { display: grid; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-card); box-shadow: var(--shadow-card); }
 .outline ol { list-style: none; padding: 0; display: grid; gap: 2px; }
 .outline a { display: grid; grid-template-columns: 18px 1fr auto; align-items: center; gap: var(--space-2); padding: 6px var(--space-2); border-radius: 6px; font-size: 0.875rem; color: var(--color-text-2); text-decoration: none; }
 .outline a:hover { background: var(--color-surface); color: var(--color-text); }
@@ -35,7 +35,7 @@
 .outlineDone .outlineMark { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
 .outlineCount { font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
 
-.document { display: grid; gap: var(--space-8); min-width: 0; background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6) var(--space-5); }
+.document { display: grid; gap: var(--space-8); min-width: 0; background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6) var(--space-5); box-shadow: var(--shadow-card); }
 .docHeader { display: grid; gap: var(--space-4); padding-bottom: var(--space-6); border-bottom: 1px solid var(--color-border); }
 .titleInput { width: 100%; border: 0; border-bottom: 1px solid transparent; background: transparent; padding: 0 0 var(--space-1); font-family: var(--font-serif); font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem); line-height: 1.2; transition: border-color var(--transition); }
 .titleInput:hover { border-bottom-color: var(--color-border); }

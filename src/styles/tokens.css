@@ -5,7 +5,7 @@
   --color-paper: #f4f3ef;
   --color-card: #ffffff;
   --color-surface: #eceae4;
-  --color-border: #dcdad3;
+  --color-border: #e2e0d9;
   --color-border-strong: #8c8b85;
   --color-text: #111111;
   --color-text-2: #555550;
@@ -36,12 +36,15 @@
   --space-16: 64px;
   --space-24: 96px;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 26px;
   --radius-pill: 999px;
 
-  --shadow-raised: 0 1px 2px rgba(8, 8, 8, 0.06), 0 4px 12px rgba(8, 8, 8, 0.06);
+  --shadow-raised: 0 1px 2px rgba(8, 9, 12, 0.05), 0 10px 26px rgba(8, 9, 12, 0.08);
+  /* Cartões do visual ZarpaScholar: cantos largos, borda clara e sombra suave. */
+  --shadow-card: 0 1px 2px rgba(8, 9, 12, 0.04), 0 12px 32px rgba(8, 9, 12, 0.07);
+  --color-accent-soft: rgba(47, 91, 255, 0.1);
   --focus-ring: 2px solid #2f5bff;
   --color-accent: #2f5bff;
   --glass-blue: linear-gradient(180deg, #3e64f0, #1e42d6);

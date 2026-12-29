@@ -5,6 +5,7 @@
 textarea.control { min-height: 160px; line-height: 1.6; resize: vertical; }
 .control::placeholder { color: var(--color-text-muted); }
 .control:hover:not(:disabled) { border-color: var(--color-ink); }
+.control:focus-visible { border-color: var(--color-accent); box-shadow: 0 0 0 4px var(--color-accent-soft); }
 .control:disabled { background: var(--color-surface); color: var(--color-text-muted); cursor: not-allowed; }
 .invalid { border-color: var(--color-danger); }
 .helper { font-size: 0.8125rem; color: var(--color-text-2); }

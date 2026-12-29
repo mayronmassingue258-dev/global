@@ -1,5 +1,12 @@
 # Registro de mudanças
 
+## 3.6.1 — Visual único em todo o site (2026-12-29)
+
+- Todas as páginas seguem o visual novo: cartões com cantos largos e sombra suave, avisos com a barra azul,
+  campos com foco azul e menu do estudante em "pílulas" com a página atual em azul.
+- Entrar, criar conta e recuperar senha: formulário num cartão, com o globo ao lado no computador.
+- Privacidade, termos e página 404 ganharam o logótipo; o rodapé também.
+
 ## 3.6.0 — ZarpaScholar: novo nome e novo visual (2026-12-29)
 
 - **Novo nome e visual** (pacote ZarpaScholar-novo-visual): logo, globo com rota na página inicial, botões e títulos novos,

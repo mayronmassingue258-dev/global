@@ -1,4 +1,7 @@
 import type { LegalSection } from "@/i18n/dictionaries/pt.legal";
+import Link from "@/i18n/Link";
+import { Logo } from "@/components/brand/Logo";
+import { LanguageSwitcher } from "@/i18n/LanguageSwitcher";
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/lib/utils/date";
 import styles from "./LegalPage.module.css";
@@ -14,6 +17,10 @@ export async function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
   const owner = process.env.NEXT_PUBLIC_LEGAL_ENTITY?.trim();
   return (
     <article className={`container ${styles.page}`}>
+      <div className={styles.top}>
+        <Link href="/" className={styles.brand}><Logo /></Link>
+        <LanguageSwitcher />
+      </div>
       <h1 className="t-title">{title}</h1>
       <p className="t-meta">{l.updatedLabel} {formatDate(l.updated, t.meta.dateLocale)}</p>
       <p className="t-secondary">{intro}</p>

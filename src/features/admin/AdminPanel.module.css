@@ -1,11 +1,11 @@
 .wrap { display: grid; gap: var(--space-6); }
-.filters { display: grid; gap: var(--space-4); align-items: end; padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-card); }
+.filters { display: grid; gap: var(--space-4); align-items: end; padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-card); box-shadow: var(--shadow-card); }
 @media (min-width: 900px) { .filters { grid-template-columns: 10rem 12rem auto 1fr auto; } }
 .check { display: flex; align-items: center; gap: var(--space-2); min-height: var(--control-height); font-size: 0.875rem; }
 .check input { width: 20px; height: 20px; accent-color: var(--color-ink); }
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
-.row { display: grid; gap: var(--space-3); padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-card); }
+.row { display: grid; gap: var(--space-3); padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-card); box-shadow: var(--shadow-card); }
 .rowHead { display: grid; gap: var(--space-3); }
 @media (min-width: 768px) { .rowHead { grid-template-columns: 1fr auto; } }
 .rowTitle { display: grid; gap: var(--space-1); min-width: 0; }
@@ -18,7 +18,7 @@
 .resolved { opacity: 0.6; }
 .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8125rem; line-height: 1.5; }
 .pager { display: flex; align-items: center; justify-content: center; gap: var(--space-4); }
-.panelBox { display: grid; gap: var(--space-4); padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-card); }
+.panelBox { display: grid; gap: var(--space-4); padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-card); box-shadow: var(--shadow-card); }
 .discoveryForm { display: grid; gap: var(--space-3); align-items: end; }
 @media (min-width: 768px) { .discoveryForm { grid-template-columns: minmax(0, 22rem) auto; } }
 .subTitle { font-size: 0.9375rem; font-weight: 600; }
