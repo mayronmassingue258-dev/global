@@ -21,3 +21,9 @@
 @media (min-width: 960px) { .body { grid-template-columns: 1fr 1fr; align-items: center; min-height: 640px; } .world { margin-right: -60px; max-width: none; } }
 @media (prefers-reduced-motion: reduce) { .route { animation: none; } }
 @media (prefers-reduced-transparency: reduce) { .search { background: #1a1c24; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+/* Telemóveis estreitos: campo e botão um por cima do outro, para o texto de exemplo caber inteiro. */
+@media (max-width: 400px) {
+  .search { flex-direction: column; }
+  .search input { flex: none; }
+  .submit { width: 100%; }
+}
